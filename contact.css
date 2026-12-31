@@ -1,0 +1,92 @@
+.contact-page .contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(46%);
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(46px, 7vw, 110px);
+  border-color: #46556d;
+}
+.contact-page .kicker {
+  color: var(--accent);
+  font: bold clamp(13px, 1.2vw, 18px)/1.4 var(--mono);
+  letter-spacing: .12em;
+}
+.contact-heading {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  width: min(100%, 54vw, 870px);
+  margin-top: 4px;
+}
+.contact-type { width: 76%; height: auto; image-rendering: pixelated; }
+.contact-mascot { position: relative; width: 20%; }
+.contact-mascot .work-face { width: 100%; }
+.contact-mascot svg { position: absolute; right: 7%; top: -5%; width: 20%; }
+.contact-page .contact-details {
+  gap: 12px;
+  font: 600 clamp(15px, 1.55vw, 24px)/1.5 var(--mono);
+}
+.contact-page :is(.phone-link, .email, .linkedin-link) {
+  gap: .75em;
+  min-width: 0;
+  min-height: 42px;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+  border: none;
+}
+.contact-page .email span { min-width: 0; }
+.contact-page .contact-details .work-icon {
+  color: var(--accent);
+  width: 1em;
+  height: 1em;
+}
+.contact-page .email .work-icon:first-child { color: #ffae81; }
+.contact-page :is(.email, .linkedin-link) .work-icon:last-child { width: .85em; }
+.linkedin-link { display: inline-flex; align-items: center; justify-self: start; }
+.linkedin-link:hover { color: var(--lime); text-decoration: underline; }
+.contact-page .linkedin-link .work-icon:first-child { color: #71baff; }
+.contact-page .email-actions button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--pixel-cut);
+  background: #1b222f;
+  box-shadow: inset 0 2px #384459, inset 0 -3px #111723;
+  font-size: 18px;
+}
+.contact-page .email-actions button:is(:hover,:focus-visible) {
+  background: var(--accent);
+  --accent: #a4d1ff;
+}
+.contact-page .email-actions button:is(:hover,:focus-visible) .work-icon { color: #132139; }
+.contact-page .email-actions button:active { transform: translateY(2px); }
+@keyframes heart-rise {
+  0%, 12%, 100% { transform: translateY(50%) scale(.5); opacity: 0; }
+  20% { transform: translateY(12%) scale(1.2); opacity: 1; }
+  28%, 56% { transform: none; opacity: 1; }
+  80%, 99% { transform: translateY(-80%) scale(.65); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-type {
+    mask-size: 100% 1700%;
+    mask-repeat: no-repeat;
+    animation: build-title .6s steps(16);
+  }
+  .contact-mascot svg { animation: heart-rise 4s steps(5) -.9s infinite; }
+  .contact-page .contact-details > * { animation: type-on .35s steps(12) .1s backwards; }
+  .contact-page .email-actions { animation-delay: .22s; }
+  .contact-page .linkedin-link { animation-delay: .34s; }
+  .contact-page .contact-details a:is(:hover,:focus-visible) .work-icon:first-child {
+    animation: sprite-hop .45s steps(3);
+  }
+}
+@media (max-width: 860px) {
+  .contact-page .contact-row { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 36px; }
+  .contact-heading { width: min(100%, 540px); }
+  .contact-page .contact-details { justify-self: start; font-size: clamp(13px, 3.9vw, 18px); gap: 4px; }
+  .contact-page .email-actions { gap: 6px; }
+  .contact-page .email-actions button { width: 38px; height: 38px; font-size: 16px; }
+}

@@ -1,0 +1,40 @@
+.owner-entry {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding-block: clamp(20px, 5vw, 64px);
+  background: radial-gradient(ellipse at 50% 29%, #17243755, transparent 68%);
+}
+.owner-card {
+  width: min(100%, 490px);
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid #354560;
+  background: #111822;
+  box-shadow: 0 0 60px #13223765, inset 0 1px #adc6ff19;
+}
+.owner-card > .back { margin-bottom: 18px; }
+.owner-card p { color: #b1bdd1; }
+.owner-card h1 { margin-block: 4px 0; font-size: clamp(27px, 5vw, 38px); line-height: 1.05; }
+.owner-lockup { display: flex; align-items: center; gap: 14px; }
+.owner-lockup .work-face { width: clamp(56px, 14vw, 80px); flex: none; }
+.owner-lockup .kicker { margin: 0; font-size: 10px; letter-spacing: .11em; color: #a5c9ee; }
+.owner-form { display: grid; gap: 14px; margin-top: 24px; }
+.owner-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.owner-form input {
+  min-height: 45px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #384762;
+  border-radius: 4px;
+  background: #0b1018;
+  color: #eef5ff;
+  font: inherit;
+}
+.owner-form input:focus-visible, .owner-continue:focus-visible { outline: 2px solid #a9cffe; outline-offset: 2px; }
+.owner-form small { margin-top: -7px; color: #a9b7cc; }
+.owner-form .owner-error { margin: 0; font-size: 13px; color: #ffc1b5; }
+.owner-error:empty { display: none; }
+.owner-continue { min-height: 45px; justify-content: center; }
+.owner-card .owner-setup-help { font-size: 12px; overflow-wrap: anywhere; margin-bottom: 0; }
+.editor-actions { flex-wrap: wrap; }
